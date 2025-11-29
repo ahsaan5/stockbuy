@@ -1,0 +1,523 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #FFFFFF;
+    color: #1F2937;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.logo {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1F2937;
+}
+
+.tagline {
+    font-size: 1.25rem;
+    color: #6B7280;
+    font-weight: 400;
+}
+
+/* Search Section */
+.search-section {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeIn 0.5s ease-out 0.1s both;
+}
+
+.search-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 16px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 48px 12px 16px;
+    font-size: 1rem;
+    border: 2px solid #D1D5DB;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.search-input:hover {
+    border-color: #9CA3AF;
+}
+
+.search-input:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 4px;
+    transition: transform 0.15s ease;
+}
+
+.search-icon:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.search-button {
+    background-color: #3B82F6;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-weight: 500;
+}
+
+.search-button:hover {
+    background-color: #2563EB;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.search-button:active {
+    background-color: #1D4ED8;
+    transform: translateY(0);
+}
+
+/* Popular Stocks */
+.popular-stocks {
+    margin-top: 32px;
+}
+
+.popular-label {
+    font-size: 0.875rem;
+    color: #6B7280;
+    margin-bottom: 12px;
+}
+
+.stock-chips {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.stock-chip {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: #1F2937;
+}
+
+.stock-chip:hover {
+    background-color: #3B82F6;
+    color: white;
+    border-color: #3B82F6;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+/* Loading State */
+.loading-container {
+    text-align: center;
+    padding: 64px 24px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.loading-spinner {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loading-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1F2937;
+}
+
+.loading-subtext {
+    font-size: 1rem;
+    color: #6B7280;
+    margin-bottom: 24px;
+}
+
+.progress-bar {
+    max-width: 400px;
+    height: 8px;
+    background-color: #E5E7EB;
+    border-radius: 4px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #3B82F6;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    animation: progress 2s ease-in-out infinite;
+}
+
+/* Error State */
+.error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 64px 24px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.error-box {
+    background-color: #FEF2F2;
+    border: 2px solid #FCA5A5;
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 500px;
+    text-align: center;
+}
+
+.error-title {
+    font-size: 1.5rem;
+    color: #DC2626;
+    margin-bottom: 16px;
+}
+
+.error-message {
+    font-size: 1rem;
+    color: #991B1B;
+    margin-bottom: 24px;
+}
+
+.error-suggestions {
+    text-align: left;
+    margin-bottom: 24px;
+    color: #7F1D1D;
+}
+
+.error-suggestions p {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.error-suggestions ul {
+    list-style-position: inside;
+}
+
+.try-again-btn {
+    background-color: #DC2626;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.try-again-btn:hover {
+    background-color: #B91C1C;
+}
+
+/* Results Section */
+.results-section {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Stock Info Card */
+.stock-info-card {
+    background-color: #F9FAFB;
+    border: 2px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.company-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1F2937;
+}
+
+.price-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.current-price {
+    font-size: 2.25rem;
+    font-weight: 700;
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+    color: #1F2937;
+}
+
+.price-change {
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+}
+
+.price-change.positive {
+    color: #10B981;
+    background-color: #D1FAE5;
+}
+
+.price-change.negative {
+    color: #EF4444;
+    background-color: #FEE2E2;
+}
+
+.last-updated {
+    font-size: 0.875rem;
+    color: #6B7280;
+}
+
+/* Chart Container */
+.chart-container {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.5s ease-out 0.1s both;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1F2937;
+}
+
+#priceChart {
+    max-height: 400px;
+}
+
+/* Predictions Container */
+.predictions-container {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.5s ease-out 0.2s both;
+}
+
+.prediction-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.prediction-card {
+    background-color: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.15s ease;
+}
+
+.prediction-card:hover {
+    border-color: #3B82F6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.prediction-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #6B7280;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.prediction-price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+    margin-bottom: 8px;
+    color: #1F2937;
+}
+
+.prediction-change {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.prediction-change.positive {
+    color: #10B981;
+}
+
+.prediction-change.negative {
+    color: #EF4444;
+}
+
+/* Statistics Container */
+.statistics-container {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.5s ease-out 0.3s both;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #6B7280;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+    color: #1F2937;
+}
+
+/* Footer Disclaimer */
+.disclaimer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid #E5E7EB;
+    margin-top: 48px;
+    color: #6B7280;
+}
+
+.disclaimer p {
+    margin-bottom: 4px;
+    font-size: 0.875rem;
+}
+
+.disclaimer-detail {
+    font-size: 0.75rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes progress {
+    0% {
+        width: 0%;
+    }
+    50% {
+        width: 70%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .container {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 2rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+    }
+
+    .current-price {
+        font-size: 1.75rem;
+    }
+
+    .prediction-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    .prediction-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
